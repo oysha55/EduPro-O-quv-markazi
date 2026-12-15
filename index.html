@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDU PRO — O‘quv Markazi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Outfit',sans-serif;background:#080d1b;color:white}
+header{display:flex;justify-content:space-between;align-items:center;padding:25px 8%}
+.logo{font-size:27px;font-weight:800;color:#61e6c0}
+nav a{color:#c4cede;text-decoration:none;margin:0 15px}
+.btn{display:inline-block;background:#61e6c0;color:#07111d;padding:15px 27px;border-radius:12px;text-decoration:none;font-weight:700;cursor:pointer;border:0}
+.btn:hover{background:white;transform:translateY(-3px)}
+.hero{min-height:85vh;padding:90px 8%;display:flex;align-items:center;background:radial-gradient(circle at 80% 40%,#174e65 0%,#101a32 35%,#080d1b 75%)}
+.content{max-width:650px}
+.tag{color:#61e6c0;border:1px solid #61e6c0;display:inline-block;padding:9px 17px;border-radius:30px;margin-bottom:25px}
+h1{font-size:clamp(45px,7vw,78px);line-height:1.05}
+h1 span{color:#61e6c0}
+p{color:#aab6ca;line-height:1.8;margin:25px 0}
+.stats{display:flex;gap:50px;margin-top:60px;flex-wrap:wrap}
+.stat h2{font-size:30px;color:#61e6c0}
+.stat small{color:#aab6ca}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:70px 8%}
+.card{background:#121d32;padding:30px;border:1px solid #273650;border-radius:20px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:#61e6c0}
+.icon{font-size:38px}
+.card h3{margin:18px 0}
+.card p{margin:0}
+.register{padding:80px 8%;background:linear-gradient(135deg,#101a32,#123d4b);text-align:center}
+.register h2{font-size:40px}
+.form{max-width:470px;margin:30px auto;display:grid;gap:16px}
+.form input,.form select{width:100%;padding:17px;border-radius:10px;border:1px solid #33445e;background:#18263e;color:white;font-size:16px;font-family:inherit}
+.form input::placeholder{color:#aab6ca}
+.form button{font-family:inherit;font-size:16px}
+#result{margin:5px 0}
+footer{text-align:center;padding:35px;color:#8c9ab0}
+@media(max-width:750px){
+ nav{display:none}
+ .cards{grid-template-columns:1fr}
+ .hero{padding:70px 7%}
+ .stats{gap:25px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">EDU<span style="color:white">PRO.</span></div>
+ <nav>
+  <a href="#">Bosh sahifa</a>
+  <a href="#courses">Kurslar</a>
+  <a href="#contact">Aloqa</a>
+ </nav>
+ <a href="#contact" class="btn">Ro‘yxatdan o‘tish</a>
+</header>
+
+<section class="hero">
+ <div class="content">
+  <div class="tag">✦ KELAJAGINGIZ BUGUNDAN BOSHLANADI</div>
+  <h1>Bilim bilan <span>kelajakni</span> qur!</h1>
+  <p>
+   Ingliz tili, matematika va IT kurslari orqali
+   o‘z maqsadlaringizga erishing. Tajribali ustozlar
+   bilan yangi imkoniyatlar sari qadam tashlang.
+  </p>
+  <a href="#contact" class="btn">Hoziroq boshlash →</a>
+  <div class="stats">
+   <div class="stat"><h2>1200+</h2><small>O‘quvchilar</small></div>
+   <div class="stat"><h2>25+</h2><small>Ustozlar</small></div>
+   <div class="stat"><h2>95%</h2><small>Natijalar</small></div>
+  </div>
+ </div>
+</section>
+
+<section class="cards" id="courses">
+ <div class="card">
+  <div class="icon">🌍</div>
+  <h3>English Language</h3>
+  <p>Ingliz tilini noldan professional darajagacha o‘rganing.</p>
+ </div>
+ <div class="card">
+  <div class="icon">📐</div>
+  <h3>Matematika</h3>
+  <p>Matematik fikrlash va imtihonlarga tayyorgarlik.</p>
+ </div>
+ <div class="card">
+  <div class="icon">💻</div>
+  <h3>IT & Programming</h3>
+  <p>Zamonaviy texnologiyalar olamiga ilk qadamingizni qo‘ying.</p>
+ </div>
+</section>
+
+<section class="register" id="contact">
+ <h2>Bizga qo‘shiling!</h2>
+ <p>Hoziroq ro‘yxatdan o‘ting va bilim sari ilk qadamni tashlang.</p>
+
+ <form class="form" id="registerForm">
+  <input id="name" type="text" placeholder="Ismingiz va familiyangiz" required>
+  <input id="phone" type="tel" placeholder="Telefon raqamingiz" required>
+  <select id="course" required>
+   <option value="">Kursni tanlang</option>
+   <option>English Language</option>
+   <option>Matematika</option>
+   <option>IT & Programming</option>
+  </select>
+  <button class="btn" type="submit">Ro‘yxatdan o‘tish →</button>
+  <p id="result"></p>
+ </form>
+</section>
+
+<footer>
+ <h2>EDU PRO — Bilim sari birinchi qadam!</h2>
+ <p>© 2026 Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const course=document.getElementById('course').value;
+
+ if(!name || !phone || !course)return;
+
+ const message=`YANGI RO‘YXATDAN O‘TISH\nIsm: ${name}\nTelefon: ${phone}\nKurs: ${course}`;
+
+ document.getElementById('result').textContent=
+ "Telegram orqali yuborish oynasi ochilmoqda...";
+
+ window.open(
+ 'https://t.me/share/url?url=&text='+encodeURIComponent(message),
+ '_blank'
+ );
+});
+</script>
+
+</body>
+</html>
